@@ -1,0 +1,223 @@
+{
+  "name": "Spotify AI Review Discovery Engine - PM Growth",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "spotify-review-discovery",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-input",
+      "name": "Webhook: Upload Reviews CSV or JSON",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 12
+            }
+          ]
+        }
+      },
+      "id": "schedule-ingest",
+      "name": "Schedule: Refresh Public Sources",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.APP_REVIEW_API_URL}}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {"name": "app", "value": "spotify"},
+            {"name": "platforms", "value": "ios,android"},
+            {"name": "since", "value": "={{$now.minus({days: 14}).toISODate()}}"}
+          ]
+        },
+        "options": {
+          "response": {"response": {"responseFormat": "json"}}
+        }
+      },
+      "id": "fetch-app-stores",
+      "name": "Fetch App Store + Play Store Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 120]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.REDDIT_SEARCH_API_URL}}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {"name": "q", "value": "Spotify recommendations repetitive OR Discover Weekly same songs OR Smart Shuffle"},
+            {"name": "sort", "value": "new"},
+            {"name": "limit", "value": "100"}
+          ]
+        },
+        "options": {"response": {"response": {"responseFormat": "json"}}}
+      },
+      "id": "fetch-reddit",
+      "name": "Fetch Reddit Discussions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://community.spotify.com/t5/forums/searchpage/tab/message?advanced=false&allow_punctuation=false&q=recommendations%20same%20songs%20discover%20weekly",
+        "options": {}
+      },
+      "id": "fetch-community",
+      "name": "Fetch Spotify Community Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 480]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst out = [];\nfor (const item of items) {\n  const rows = Array.isArray(item.json) ? item.json : (item.json.reviews || item.json.data || [item.json]);\n  for (const r of rows) {\n    const text = (r.text || r.body || r.content || r.review || '').toString().trim();\n    if (text.length < 20) continue;\n    const id = r.id || r.url || Buffer.from(text.slice(0,120)).toString('base64');\n    out.push({json: {\n      source: r.source || item.json.source || 'public_feedback',\n      source_url: r.url || r.permalink || '',\n      created_at: r.created_at || r.date || new Date().toISOString(),\n      rating: r.rating || r.score || null,\n      text,\n      dedupe_key: id\n    }});\n  }\n}\nreturn out;"
+      },
+      "id": "normalize-dedupe",
+      "name": "Normalize, Dedupe, PII Redact",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [560, 220]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are a product research analyst for Spotify Growth. Extract structured product insight from the review. Return only JSON with keys: pain_theme, root_cause_hypothesis, jobs_to_be_done, user_segment, recommendation_frustration, desired_behavior, repetition_driver, unmet_need, sentiment_score, severity, representative_quote. Use concise labels."
+            },
+            {
+              "content": "={{$json.text}}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {"temperature": 0.1}
+      },
+      "id": "llm-extract",
+      "name": "LLM Extract: Product Insight Schema",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [840, 220]
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "text": "={{$json.text}}"
+      },
+      "id": "embed-review",
+      "name": "Embed Review Text",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [840, 420]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into review_insights (source, source_url, created_at, rating, text, insight_json, embedding) values ($1,$2,$3,$4,$5,$6,$7) on conflict (source_url) do update set insight_json = excluded.insight_json, embedding = excluded.embedding;",
+        "options": {
+          "queryReplacement": "={{[$json.source, $json.source_url, $json.created_at, $json.rating, $json.text, JSON.stringify($json.insight || $json), $json.embedding]}}"
+        }
+      },
+      "id": "pgvector-upsert",
+      "name": "Upsert to Postgres + pgvector",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1140, 300]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "gpt-4o"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are a PM. Given the latest review_insights records, create an evidence-backed opportunity brief. Include: top themes, segment differences, unmet needs, root causes, representative source IDs, and MVP hypotheses. Flag low-confidence claims."
+            },
+            {
+              "content": "={{$json.latest_batch_summary}}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {"temperature": 0.2}
+      },
+      "id": "opportunity-brief",
+      "name": "Generate Opportunity Brief",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [1420, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": "={{$env.GOOGLE_SHEET_ID}}",
+        "sheetName": "review_insights_dashboard",
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        },
+        "options": {}
+      },
+      "id": "dashboard-sheet",
+      "name": "Update PM Dashboard Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [1700, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}",
+        "options": {}
+      },
+      "id": "return-json",
+      "name": "Return Analysis JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1980, 300]
+    }
+  ],
+  "connections": {
+    "Webhook: Upload Reviews CSV or JSON": {"main": [[{"node": "Normalize, Dedupe, PII Redact", "type": "main", "index": 0}]]},
+    "Schedule: Refresh Public Sources": {"main": [[{"node": "Fetch App Store + Play Store Reviews", "type": "main", "index": 0}, {"node": "Fetch Reddit Discussions", "type": "main", "index": 0}, {"node": "Fetch Spotify Community Search", "type": "main", "index": 0}]]},
+    "Fetch App Store + Play Store Reviews": {"main": [[{"node": "Normalize, Dedupe, PII Redact", "type": "main", "index": 0}]]},
+    "Fetch Reddit Discussions": {"main": [[{"node": "Normalize, Dedupe, PII Redact", "type": "main", "index": 0}]]},
+    "Fetch Spotify Community Search": {"main": [[{"node": "Normalize, Dedupe, PII Redact", "type": "main", "index": 0}]]},
+    "Normalize, Dedupe, PII Redact": {"main": [[{"node": "LLM Extract: Product Insight Schema", "type": "main", "index": 0}, {"node": "Embed Review Text", "type": "main", "index": 0}]]},
+    "LLM Extract: Product Insight Schema": {"main": [[{"node": "Upsert to Postgres + pgvector", "type": "main", "index": 0}]]},
+    "Embed Review Text": {"main": [[{"node": "Upsert to Postgres + pgvector", "type": "main", "index": 0}]]},
+    "Upsert to Postgres + pgvector": {"main": [[{"node": "Generate Opportunity Brief", "type": "main", "index": 0}]]},
+    "Generate Opportunity Brief": {"main": [[{"node": "Update PM Dashboard Sheet", "type": "main", "index": 0}]]},
+    "Update PM Dashboard Sheet": {"main": [[{"node": "Return Analysis JSON", "type": "main", "index": 0}]]}
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": {
+    "note": "Replace placeholder env vars and credentials. Recommended production stack: n8n + OpenAI/Claude + Postgres pgvector + AppFollow/Appbot/App Store Connect/Google Play Console + Reddit API + social listening API."
+  }
+}

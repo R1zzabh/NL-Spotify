@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TasteBridge AI - Spotify Discovery MVP</title>
+<style>
+:root{--bg:#08090c;--card:#151820;--card2:#1d222d;--text:#f5f7f8;--muted:#a9b1bd;--green:#1db954;--teal:#52d6c2;--amber:#ffb86b;--purple:#b08cff;--line:#2c3444}
+*{box-sizing:border-box} body{margin:0;color:var(--text);font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 85% -10%,#275936 0,#11171a 28%,#08090c 68%);line-height:1.45}
+header{padding:34px 42px 24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;border-bottom:1px solid var(--line)}
+h1{font-size:38px;letter-spacing:-1.2px;line-height:1;margin:0}.sub{font-size:16px;color:var(--muted);max-width:780px;margin-top:10px}.logo{font-weight:800;color:#0a0b0e;background:var(--green);padding:10px 14px;border-radius:999px}.wrap{max-width:1360px;margin:0 auto;padding:26px 42px 42px;display:grid;grid-template-columns:430px 1fr;gap:22px}.card{background:linear-gradient(180deg,var(--card),#10131a);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 90px rgba(0,0,0,.32)}h2{font-size:20px;margin:0 0 12px}label{display:block;margin:14px 0 6px;color:#dbe3ec;font-size:13px;font-weight:700}textarea,input,select{width:100%;background:#0b0d12;color:#fff;border:1px solid #333c4d;border-radius:14px;padding:12px 13px;font-size:14px}textarea{height:118px;resize:vertical}.rangeRow{display:grid;grid-template-columns:1fr 50px;gap:12px;align-items:center}.rangeRow input{accent-color:var(--green)}button{cursor:pointer;border:0;border-radius:999px;font-weight:800;padding:13px 17px;background:var(--green);color:#061008;margin-top:14px}button.secondary{background:#242b37;color:#f8f8f8;border:1px solid #3a4456}.hint{font-size:12px;color:var(--muted);margin-top:8px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid #374152;background:#10141b;color:#dce4ec;border-radius:999px;padding:7px 10px;font-size:12px}.mission{display:grid;grid-template-columns:1fr 250px;gap:18px;margin-bottom:16px}.missionBox{background:#10141b;border:1px solid #2d3545;border-radius:20px;padding:18px}.missionTitle{font-size:28px;font-weight:900;letter-spacing:-.8px;line-height:1.08}.why{font-size:14px;color:#cdd6e0;margin-top:8px}.meter{height:10px;background:#2a3140;border-radius:20px;overflow:hidden;margin-top:8px}.fill{height:100%;background:linear-gradient(90deg,var(--green),var(--teal));border-radius:20px}.list{display:grid;gap:10px}.track{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#10141b;border:1px solid #2b3342;border-radius:18px;padding:12px}.num{width:36px;height:36px;background:#19221d;border:1px solid #245d38;color:#dfffea;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:900}.name{font-weight:800}.artist{font-size:13px;color:#aeb8c4}.reason{font-size:13px;color:#d1dae5;margin-top:4px}.tag{font-size:12px;padding:7px 9px;border-radius:999px;background:#1d2230;color:#dce4ec;border:1px solid #363f51}.tag.leap{border-color:#b08cff;color:#efe7ff}.tag.bridge{border-color:#52d6c2;color:#defaf6}.tag.anchor{border-color:#1db954;color:#dcffe9}.feedback{display:flex;gap:8px;flex-wrap:wrap}.feedback button{font-size:12px;padding:8px 10px;margin-top:8px;background:#222936;color:#e8edf4;border:1px solid #3a4456}.callout{border-left:3px solid var(--green);background:#10141b;border-radius:14px;padding:12px;color:#dce5ee;font-size:13px}.empty{height:100%;min-height:430px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);border:1px dashed #3a4456;border-radius:20px}.small{font-size:12px;color:var(--muted)}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr;padding:20px}.mission{grid-template-columns:1fr}header{grid-template-columns:1fr;padding:28px 20px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">Spotify concept MVP</div><h1>TasteBridge AI</h1><div class="sub">An AI-native discovery coach that builds a safe-to-new path from what the listener already loves to adjacent artists, moods, and scenes they have not explored yet.</div></div></header>
+<main class="wrap">
+<section class="card">
+  <h2>Build a discovery mission</h2>
+  <label>Tell TasteBridge what you want now</label>
+  <textarea id="prompt">Like my chill indie and bedroom pop playlists, but brighter and less repetitive. Give me new artists for a late-night walk. No viral TikTok hits.</textarea>
+  <label>Comfort to novelty balance</label><div class="rangeRow"><input id="novelty" type="range" min="20" max="95" value="68" oninput="document.getElementById('nv').textContent=this.value+'%'"/><span id="nv">68%</span></div>
+  <label>Use familiar anchors from</label><select id="anchor"><option>Recent favorites</option><option>Liked Songs</option><option>A selected playlist</option><option>Past 4 weeks only</option></select>
+  <label>Discovery guardrails</label>
+  <div class="chips"><span class="chip"><input type="checkbox" checked id="norepeat" style="width:auto;margin-right:5px">No repeats from last 30 days</span><span class="chip"><input type="checkbox" checked id="noviral" style="width:auto;margin-right:5px">Avoid viral/sponsored feel</span><span class="chip"><input type="checkbox" id="deep" style="width:auto;margin-right:5px">Prefer deep cuts</span><span class="chip"><input type="checkbox" checked id="explain" style="width:auto;margin-right:5px">Explain every bridge</span></div>
+  <button onclick="buildMission()">Generate mission</button><button class="secondary" onclick="randomizePrompt()">Try another use case</button>
+  <p class="hint">This prototype uses a mock catalog to demonstrate the AI experience. A production build would call Spotify's taste graph, audio embeddings, editorial metadata, user negatives, and an LLM planner.</p>
+  <div class="callout" style="margin-top:18px"><b>Review insight addressed:</b> users do not just want “more recommendations.” They want a controllable path from familiar comfort to novelty, with explicit no-repeat and exclusion controls.</div>
+</section>
+<section class="card" id="out"><div class="empty"><div><h2>Ready when you are.</h2><p>Generate a mission to see anchors, bridge tracks, leaps, and AI explanations.</p></div></div></section>
+</main>
+<script>
+const catalog=[
+{name:'Windowlight Arcade',artist:'Mira Vale',tags:['indie','bright','night','dream pop'],energy:58,familiar:72,pop:42,kind:'anchor'},
+{name:'Static Flowers',artist:'The Soft North',tags:['bedroom pop','chill','guitar','night'],energy:48,familiar:68,pop:36,kind:'anchor'},
+{name:'Velvet Overpass',artist:'Luma Circuit',tags:['dream pop','synth','late-night','bright'],energy:62,familiar:38,pop:24,kind:'bridge'},
+{name:'Green Room Echo',artist:'Faint Atlas',tags:['indie','guitar','deep cut','walking'],energy:55,familiar:32,pop:18,kind:'bridge'},
+{name:'Paper Moons',artist:'Nora And The Weather',tags:['bedroom pop','brighter','vocal','chill'],energy:52,familiar:44,pop:31,kind:'bridge'},
+{name:'Night Market Signals',artist:'River Kites',tags:['indie','global','night','new artist'],energy:64,familiar:25,pop:21,kind:'bridge'},
+{name:'Blue Hour Metro',artist:'Tala Venn',tags:['electronic','walking','late-night','bright'],energy:67,familiar:26,pop:29,kind:'bridge'},
+{name:'Sunset Dial Tone',artist:'Juniper Halves',tags:['indie','warm','guitar','new artist'],energy:60,familiar:21,pop:15,kind:'leap'},
+{name:'Afterimage Parade',artist:'Common Cassette',tags:['alt pop','brighter','deep cut','night'],energy:70,familiar:18,pop:19,kind:'leap'},
+{name:'Lamps in the Rain',artist:'Orchid Station',tags:['dream pop','obscure','walking','vocal'],energy:49,familiar:15,pop:13,kind:'leap'},
+{name:'Tempo Orchard',artist:'Eastbound Kids',tags:['workout','upbeat','electronic'],energy:86,familiar:35,pop:28,kind:'bridge'},
+{name:'Kinetic Glass',artist:'Sol Runners',tags:['running','pace','upbeat','new artist'],energy:92,familiar:18,pop:24,kind:'leap'},
+{name:'Quiet Equations',artist:'Blank Notebook',tags:['study','focus','lyrics-free','chill'],energy:33,familiar:30,pop:18,kind:'bridge'},
+{name:'Table for Six',artist:'Amba Room',tags:['party','warm','global','safe'],energy:78,familiar:48,pop:33,kind:'bridge'},
+{name:'Late Train Bossa',artist:'Silva Courtyard',tags:['commute','jazz','night','soft'],energy:44,familiar:40,pop:22,kind:'bridge'}
+];
+const prompts=[
+'Give me fresh but safe workout music around 160 BPM. Keep the energy high, no repeats from my running mix.',
+'I need a focus playlist for deep work: fresh instrumentals, no lyrics, not too sleepy.',
+'New party tracks that fit my friends but will not clear the room. 50% familiar, 50% discovery.',
+'I want to escape the same alt-pop recommendations. Show me adjacent global indie scenes with warm vocals.'
+];
+function randomizePrompt(){document.getElementById('prompt').value=prompts[Math.floor(Math.random()*prompts.length)]; buildMission();}
+function buildMission(){
+ const p=document.getElementById('prompt').value.toLowerCase(), novelty=+document.getElementById('novelty').value;
+ let desired=[]; if(p.includes('workout')||p.includes('running')||p.includes('bpm')) desired.push('workout','running','upbeat','pace');
+ if(p.includes('focus')||p.includes('study')||p.includes('lyrics')) desired.push('focus','study','lyrics-free');
+ if(p.includes('party')||p.includes('hosting')||p.includes('friends')) desired.push('party','safe','warm');
+ if(p.includes('night')||p.includes('walk')||p.includes('commute')) desired.push('night','walking','late-night','commute');
+ if(p.includes('indie')) desired.push('indie'); if(p.includes('bedroom')) desired.push('bedroom pop'); if(p.includes('bright')) desired.push('bright','brighter'); if(p.includes('global')) desired.push('global');
+ if(!desired.length) desired=['indie','bright','night'];
+ let scored=catalog.map(t=>{let match=desired.filter(x=>t.tags.includes(x)).length; let targetNovelty=Math.abs((100-t.familiar)-novelty); let deep=document.getElementById('deep').checked? (100-t.pop)/30 : 0; return {...t,score:match*14-targetNovelty/5+deep};}).sort((a,b)=>b.score-a.score);
+ const anchors=scored.filter(t=>t.kind==='anchor').slice(0,2); const bridges=scored.filter(t=>t.kind==='bridge').slice(0,5); const leaps=scored.filter(t=>t.kind==='leap').slice(0,3); const mission=[...anchors,...bridges,...leaps];
+ const title=desired.includes('workout')?'Fresh high-energy run':desired.includes('focus')?'Deep-focus refresh':desired.includes('party')?'Safe-to-new party set':'Late-night indie bridge';
+ const rationale=`I used familiar anchors first, then moved into adjacent artists whose tags match ${desired.slice(0,4).join(', ')}. The novelty target is ${novelty}%, so the final third intentionally pushes farther from your usual cluster.`;
+ let html=`<div class="mission"><div class="missionBox"><div class="missionTitle">${title}</div><div class="why">${rationale}</div><div class="meter"><div class="fill" style="width:${novelty}%"></div></div><div class="small">Novelty target · No-repeat: ${document.getElementById('norepeat').checked?'on':'off'} · Explanation: ${document.getElementById('explain').checked?'on':'off'}</div></div><div class="missionBox"><b>AI planner output</b><p class="small">Intent → constraints → anchors → bridge candidates → leap candidates → explanation → feedback loop.</p><div class="chips"><span class="chip">Familiar anchors</span><span class="chip">Adjacent scenes</span><span class="chip">Negative constraints</span></div></div></div><div class="list">`;
+ mission.forEach((t,i)=>{const stage=t.kind==='anchor'?'Anchor':t.kind==='bridge'?'Bridge':'Leap'; const reason=t.kind==='anchor'?`Keeps the start safe by using a familiar sonic fingerprint.`:t.kind==='bridge'?`Shares ${t.tags.slice(0,2).join(' + ')} with your prompt while adding a new artist.`:`A farther jump with low familiarity and strong contextual fit.`; html+=`<div class="track"><div class="num">${i+1}</div><div><div class="name">${t.name}</div><div class="artist">${t.artist}</div><div class="reason">${reason}</div></div><div class="tag ${t.kind}">${stage}</div></div>`});
+ html+=`</div><div class="feedback"><button onclick="nudge(-12)">Too weird</button><button onclick="nudge(12)">Too familiar</button><button onclick="buildMission()">Regenerate</button><button onclick="saveMock()">Save mission</button></div>`;
+ document.getElementById('out').innerHTML=html;
+}
+function nudge(v){const el=document.getElementById('novelty'); el.value=Math.max(20,Math.min(95,+el.value+v)); document.getElementById('nv').textContent=el.value+'%'; buildMission();}
+function saveMock(){alert('Prototype action: mission saved to Your Library. In production this would create a Spotify playlist and update the feedback memory.');}
+if(location.search.includes("demo")){buildMission();}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Spotify TasteBridge AI - Research Evidence Pack</title>
+<style>
+:root{--bg:#07100e;--panel:#0f172a;--panel2:#111827;--green:#1DB954;--green2:#7cf3a0;--text:#e5e7eb;--muted:#a6b0bf;--line:#1f2937;--amber:#ffb86b;--cyan:#37d5f2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);line-height:1.55}header{padding:42px 56px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#07100e,#0e2219)}main{max-width:1180px;margin:auto;padding:34px 48px}h1{margin:0 0 8px;font-size:34px;color:#fff}h2{color:var(--green2);margin-top:34px}h3{color:var(--cyan);margin-bottom:6px}.muted{color:var(--muted)}.callout{background:#071b12;border:1px solid var(--green);border-radius:16px;padding:18px;margin:20px 0}.warn{background:#2a160b;border-color:#f59e0b;color:#ffd4a3}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.card strong{color:#fff}table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 24px}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--green);color:#00140a}tr:nth-child(even) td{background:#111827}a{color:var(--green2)}code{background:#111827;padding:2px 5px;border-radius:5px}.pill{display:inline-block;border:1px solid var(--green);border-radius:999px;padding:5px 10px;margin:3px;color:var(--green2);font-weight:700}.small{font-size:13px}.quote{border-left:3px solid var(--green);padding-left:12px;color:#fff;background:#0b1a13;padding-top:8px;padding-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Spotify TasteBridge AI - Research Evidence Pack</h1>
+<p class="muted">Prepared 2026-07-04. Public-source evidence only. Primary interviews are intentionally marked as pending until real respondent notes are collected.</p>
+</header>
+<main>
+<section class="callout"><strong>Research conclusion:</strong> Spotify's discovery problem is not catalog scarcity. It is a repeat-listening loop where historical taste signals and familiar surfaces make recommendations feel safe but stale. The strongest MVP opportunity is a session-level AI discovery contract that lets active seekers state the kind of novelty they want, understand why each track fits, and avoid permanently polluting their taste profile.</section>
+<section class="callout warn"><strong>Integrity note:</strong> This pack does not fabricate user interviews. It provides the exact interview protocol, screener and decision rule to validate the public-source hypothesis with 5-6 real respondents.</section>
+
+<h2>Method</h2>
+<ol>
+<li><strong>Source collection:</strong> Official Spotify documentation and newsroom posts, Spotify Research, App Store/Google Play listings or visible reviews, Spotify Community, Reddit discussions and competitor public materials.</li>
+<li><strong>AI review analysis schema:</strong> Each item is tagged by source, segment, discovery surface, pain, root cause, listening behavior, unmet need, quote/snippet and confidence.</li>
+<li><strong>Grounding:</strong> Public posts are treated as secondary qualitative signals, not population-level statistics. Official product and business sources are used for mechanics, scale and strategy.</li>
+<li><strong>Output:</strong> Themes are converted into hypotheses, segment definition, problem canvas, MVP concept, RICE prioritization and experiment plan.</li>
+</ol>
+
+<h2>Source ledger</h2>
+<table><thead><tr><th>ID</th><th>Type</th><th>Source</th><th>Evidence extracted</th><th>How it informed the deck</th></tr></thead><tbody>
+<tr><td>S1</td><td>Official business</td><td><a target="_blank" href="https://newsroom.spotify.com/2026-04-28/spotify-q1-2026-earnings/">Spotify Q1 2026 earnings</a></td><td>Spotify reported 761M MAUs, 293M Premium subscribers and EUR4.5B revenue in Q1 2026.</td><td>Slide 1 scale and business rationale; Slide 10 growth impact.</td></tr>
+<tr><td>S2</td><td>Official company</td><td><a target="_blank" href="https://newsroom.spotify.com/company-info/">About Spotify</a></td><td>Spotify states it offers over 100M tracks and operates in 184 markets.</td><td>Slide 1 catalog scale: the bottleneck is not music availability.</td></tr>
+<tr><td>S3</td><td>Official recommender policy</td><td><a target="_blank" href="https://www.spotify.com/safetyandprivacy/understanding-recommendations">Understanding recommendations on Spotify</a></td><td>Spotify says taste profile is shaped by actions such as searching, listening, skipping and saving.</td><td>Root cause: repeated behavior can strengthen familiar recommendation loops.</td></tr>
+<tr><td>S4</td><td>Spotify Support</td><td><a target="_blank" href="https://support.spotify.com/us/article/exclude-playlists-or-tracks-from-your-taste-profile/">Exclude from Taste Profile</a></td><td>Spotify allows users to reduce the impact of certain playlists/tracks on taste summaries and recommendations.</td><td>Validation that taste-profile contamination is a recognized user need.</td></tr>
+<tr><td>S5</td><td>Spotify Support</td><td><a target="_blank" href="https://support.spotify.com/us/article/prompted-playlists/">Prompted Playlists</a></td><td>Premium users can describe what they want and set rules for personalized playlists that refresh.</td><td>Product strategy evidence: natural-language control is already directionally validated.</td></tr>
+<tr><td>S6</td><td>Spotify Research</td><td><a target="_blank" href="https://research.atspotify.com/algorithmic-effects-on-the-diversity-of-consumption-on-spotify">Algorithmic effects on diversity of consumption</a></td><td>More diverse listening among active Free users was associated with higher conversion; diverse Premium users were less likely to churn.</td><td>Business case for meaningful discovery and long-tail exploration.</td></tr>
+<tr><td>S7</td><td>Spotify Support</td><td><a target="_blank" href="https://support.spotify.com/us/article/shuffle-play/">Shuffle Play / Smart Shuffle</a></td><td>Smart Shuffle keeps sessions fresh by mixing in recommendations that match the vibe and is always active on Free mobile in some contexts.</td><td>Shows Spotify already inserts personalized recommendations into self-curated listening; transparency/control matter.</td></tr>
+<tr><td>S8</td><td>Spotify Community</td><td><a target="_blank" href="https://community.spotify.com/t5/Your-Library/Keep-getting-recommended-the-same-songs/td-p/5504758">Keep getting recommended the same songs</a></td><td>A user asks why Spotify keeps recommending the exact same songs repeatedly.</td><td>Public evidence of repeat recommendation pain.</td></tr>
+<tr><td>S9</td><td>Spotify Community idea</td><td><a target="_blank" href="https://community.spotify.com/t5/Live-Ideas/Improve-Song-Radio-Recommendations-to-Prioritize-Sound-Based/idi-p/7385561">Improve Song Radio recommendations</a></td><td>User asks for Song Radio to prioritize sound-based discovery over familiar/popular algorithm choices.</td><td>Supports the "same vibe but new" unmet need.</td></tr>
+<tr><td>S10</td><td>Spotify Community idea</td><td><a target="_blank" href="https://community.spotify.com/t5/Live-Ideas/More-Variety-in-Spotify-Radio-amp-Generated-Playlists/idi-p/7450221">More variety in Radio and Generated Playlists</a></td><td>User says Radio/generated playlists should discover something different instead of repeating the same playlist variants.</td><td>Supports novelty-control and generated playlist fatigue.</td></tr>
+<tr><td>S11</td><td>Reddit</td><td><a target="_blank" href="https://www.reddit.com/r/spotify/comments/1d9rs6l/how_tf_am_i_supposed_to_find_new_music_when_every/">How am I supposed to find new music when every playlist is made for you?</a></td><td>Reddit user complains that personalized playlists and radio return saved/familiar songs.</td><td>Evidence of active seekers using external communities to solve discovery.</td></tr>
+<tr><td>S12</td><td>Reddit</td><td><a target="_blank" href="https://www.reddit.com/r/truespotify/comments/1ebbyw3/spotify_keeps_suggesting_songs_i_already_have/">Spotify keeps suggesting songs already liked</a></td><td>User says they are itching to find new music but recommendations recycle songs already liked or known.</td><td>Evidence for the "new-to-me but relevant" segment.</td></tr>
+<tr><td>S13</td><td>App Store visible review</td><td><a target="_blank" href="https://apps.apple.com/sa/app/324684580?platform=iphone&see-all=reviews">Spotify App Store reviews</a></td><td>Visible review excerpts mention poor recommendations, repeated artist recommendations and unwanted songs.</td><td>Store-review evidence for the Part 1 review analysis workflow.</td></tr>
+<tr><td>S14</td><td>Google Play listing</td><td><a target="_blank" href="https://play.google.com/store/apps/details?hl=en_IN&id=com.spotify.music">Spotify on Google Play</a></td><td>Listing positions Discover Weekly and personalized recommendations as part of Spotify value.</td><td>Shows discovery is part of user expectation and brand promise.</td></tr>
+<tr><td>S15</td><td>Competitor official</td><td><a target="_blank" href="https://blog.youtube/inside-youtube/20-years-125-million-subscribers-lyor-cohen/">YouTube Music and Premium milestone</a></td><td>YouTube reported 125M YouTube Music and Premium subscribers including trials.</td><td>Competitor scale in Slide 2.</td></tr>
+<tr><td>S16</td><td>Competitor official</td><td><a target="_blank" href="https://www.apple.com/in/newsroom/2022/10/celebrating-100-million-songs/">Apple Music 100M songs</a></td><td>Apple Music announced 100M songs.</td><td>Competitor catalog context in Slide 2.</td></tr>
+</tbody></table>
+
+<h2>Coded themes from public evidence</h2>
+<table><thead><tr><th>Theme</th><th>Observed user language / behavior</th><th>Root-cause inference</th><th>Product need</th></tr></thead><tbody>
+<tr><td>Repetition fatigue</td><td>Same songs/artists across Radio, Discover, Smart Shuffle or playlist recommendations.</td><td>Historical taste signals and familiarity bias overpower novelty goals.</td><td>Explicit freshness guardrail and recent-play exclusion.</td></tr>
+<tr><td>Over-personalization</td><td>Everything feels "Made for You" and therefore not actually discoverable.</td><td>Personalization optimizes relevance and comfort, not the user's current desire for exploration.</td><td>Mode switch: familiar, balanced, adventurous, plus natural-language controls.</td></tr>
+<tr><td>Same vibe but new</td><td>Users want similar mood/energy, but unfamiliar artists and fewer mainstream choices.</td><td>The desired objective is not random novelty; it is constrained novelty.</td><td>AI bridge explanations and novelty contract.</td></tr>
+<tr><td>Taste contamination</td><td>Sleep/focus/party listening affects main recommendations or Wrapped-like summaries.</td><td>Contextual listening is hard to separate from identity-level taste.</td><td>Session memory and learn-only-on-save consent.</td></tr>
+<tr><td>Opaque steering</td><td>Users ask forums how to retrain or broaden the Spotify algorithm.</td><td>Users lack control and feedback clarity.</td><td>Explain "why this track" and provide mid-session steering buttons.</td></tr>
+</tbody></table>
+
+<h2>Hypotheses for primary research</h2>
+<div class="grid">
+<div class="card"><h3>H1 - Feedback loop</h3><p>Repeat listening is interpreted as preference even when it is convenience or fatigue.</p></div>
+<div class="card"><h3>H2 - Controlled novelty</h3><p>Active seekers want new-to-me music with familiar anchors, not random exploration.</p></div>
+<div class="card"><h3>H3 - Explainability</h3><p>Trust improves when Spotify explains why a track is a bridge from known taste.</p></div>
+<div class="card"><h3>H4 - Context separation</h3><p>Temporary session controls are preferred to permanent taste-profile changes.</p></div>
+<div class="card"><h3>H5 - AI value</h3><p>Users prefer natural-language discovery controls over a simple freshness slider when the task is ambiguous.</p></div>
+<div class="card"><h3>H6 - Business metric</h3><p>Meaningful discovery should be measured by saves/follows/replays, not just starts.</p></div>
+</div>
+
+<h2>Interview protocol summary</h2>
+<table><thead><tr><th>Research step</th><th>Exact ask</th><th>Data captured</th></tr></thead><tbody>
+<tr><td>Screener</td><td>Do you use Spotify discovery surfaces weekly, and have you felt recommendations repeat recently?</td><td>Segment fit; discovery pain severity.</td></tr>
+<tr><td>Recent journey</td><td>Walk me through the last time you tried to find new music.</td><td>Trigger, source, friction, outcome.</td></tr>
+<tr><td>Failure diagnosis</td><td>What made a recommendation feel stale, wrong, or unsafe to try?</td><td>Root cause language and mental model.</td></tr>
+<tr><td>Live task</td><td>Start from a familiar playlist and ask for new-to-you songs for a specific context.</td><td>Need for control, novelty, exclusions and explanation.</td></tr>
+<tr><td>Prototype reaction</td><td>Use TasteBridge AI and explain what you trust, ignore or change.</td><td>Feature comprehension and willingness to use.</td></tr>
+<tr><td>Decision rule</td><td>Would this make you start more discovery sessions inside Spotify?</td><td>Adoption threshold and rollout decision.</td></tr>
+</tbody></table>
+
+<h2>Final PM synthesis</h2>
+<div class="callout"><strong>Problem statement:</strong> Active seekers with mature Spotify taste profiles repeatedly fall back into familiar songs because recommendations infer preference from history, while the user is actually seeking controlled novelty. Solving this makes business sense because more diverse listening has been associated with stronger conversion and retention proxies, and AI-driven discovery control can differentiate Premium beyond ads, offline playback and audio quality.</div>
+<p><a href="spotify_review_discovery_workflow.html">Review Analysis Workflow Demo</a> · <a href="tastebridge_mvp.html">TasteBridge AI MVP Prototype</a> · <a href="spotify_review_analysis_n8n.json">n8n Workflow Blueprint</a> · <a href="spotify_user_interview_kit.md">User Interview Kit</a></p>
+</main>
+</body>
+</html>
